@@ -18,7 +18,8 @@ const suffices = suffix_sorted.reduce( (a,x)=>{a[x]=x;return a;}, {});
 class cleanco{
 
     strip(s){                                               // remove reduncant whitespaces
-        return s.trim().split(/\s+/).join(' ').replace(/[^\.\w\/]+/g, ' ');
+        // Keep ampersands inside names like AT&T, but not standalone separators.
+        return s.trim().replace(/\B&|&\B/g, ' ').replace(/[^\.\w\/&]+/g, ' ');
     }
 
     type(name){

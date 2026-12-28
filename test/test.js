@@ -1,4 +1,5 @@
 const clean = require('../index');
+const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
@@ -14,4 +15,8 @@ const path = require('path');
 //     }
 // console.log('done: ', (new Date()).getTime()-start, 'ms')
 
-console.log('test: ', clean.clean("J.P. Morgan Equities South Africa (Pty) Ltd."))
+assert.strictEqual(clean.clean("J.P. Morgan Equities South Africa (Pty) Ltd."), "j.p. morgan equities south africa");
+assert.strictEqual(clean.clean("AT&T"), "at&t");
+assert.strictEqual(clean.clean("AT&T Canada Inc."), "at&t canada");
+assert.strictEqual(clean.clean("D&S S.A."), "d&s");
+assert.strictEqual(clean.clean("A & B Ltd."), "a b");
